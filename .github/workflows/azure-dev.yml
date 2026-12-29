@@ -55,14 +55,14 @@ jobs:
 
       # az is used by the preprovision region check and the postprovision probes.
       - name: Azure login (OIDC)
-        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e # v3.1.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
           subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
 
       - name: Install azd
-        uses: Azure/setup-azd@0b7e3a35ab00f2eee7080c845eb39c3f0ebfa553 # v2.4.0
+        uses: Azure/setup-azd@413f112a14d9b57e38ed09d704c451124cd4ff08 # v2.4.1
 
       - name: azd login (OIDC)
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
